@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="USEL — xarid qilishning yangi usuli! Zamonaviy elektronika, moda, uy-ro‘zg‘or va boshqa mahsulotlar internet-do‘koni." />
+  <title>USEL — Xarid qilishning yangi usuli!</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Custom CSS & Responsive CSS -->
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="responsive.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-xl usel-navbar py-3">
+      <div class="container-fluid px-lg-4">
+        <a class="navbar-brand usel-brand d-flex align-items-center gap-2" href="#home">
+          <span class="brand-logo-box">
+            <i class="bi bi-bag-check-fill"></i>
+          </span>
+          <span class="brand-wordmark">USEL</span>
+        </a>
+
+        <button
+          class="navbar-toggler usel-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#uselNavbarCollapse"
+          aria-controls="uselNavbarCollapse"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="uselNavbarCollapse">
+          <ul class="navbar-nav mx-auto align-items-xl-center gap-xl-1 my-3 my-xl-0">
+            <li class="nav-item">
+              <a class="nav-link usel-nav-link active" href="#home" data-i18n="nav.home">Bosh sahifa</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link usel-nav-link" href="#products" data-i18n="nav.products">Barcha mahsulotlar</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link usel-nav-link" href="#categories" data-i18n="nav.categories">Kategoriyalar</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link usel-nav-link" href="#discounts" data-i18n="nav.discounts">Chegirmalar</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link usel-nav-link" href="#newArrivals" data-i18n="nav.newArrivals">Yangi mahsulotlar</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link usel-nav-link" href="#about" data-i18n="nav.about">Biz haqimizda</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link usel-nav-link" href="#contact" data-i18n="nav.contact">Aloqa</a>
+            </li>
+          </ul>
+
+          <div class="nav-right-controls d-flex flex-wrap align-items-center gap-2">
+            <div class="lang-box">
+              <label for="langSelect" class="visually-hidden" data-i18n="nav.langLabel">Tilni tanlang</label>
+              <select id="langSelect" class="form-select form-select-sm usel-select" aria-label="Language select">
+                <option value="uz">O‘zbek</option>
+                <option value="en">English</option>
+                <option value="ru">Русский</option>
+              </select>
+            </div>
+
+            <button
+              type="button"
+              id="themeToggleBtn"
+              class="btn btn-sm usel-icon-btn"
+              title="Tun / Kun rejimi"
+              aria-label="Toggle dark or light mode"
+            >
+              <i class="bi bi-sun-fill" id="themeToggleIcon"></i>
+            </button>
+
+            <button
+              type="button"
+              id="navSearchFocusBtn"
+              class="btn btn-sm usel-icon-btn"
+              title="Qidiruv"
+              aria-label="Jump to search"
+            >
+              <i class="bi bi-search"></i>
+            </button>
+
+            <a
+              href="#favoritesSection"
+              class="btn btn-sm btn-outline-usel position-relative"
+              aria-label="Sevimlilar"
+            >
+              <i class="bi bi-heart-fill text-info me-1"></i>
+              <span data-i18n="nav.favorites">Sevimlilar</span>
+              <span class="badge rounded-pill text-bg-primary ms-1" id="navFavCount">0</span>
+            </a>
+
+            <button
+              type="button"
+              class="btn btn-sm btn-primary-usel position-relative"
+              data-bs-toggle="modal"
+              data-bs-target="#cartModal"
+              aria-label="Savatcha"
+            >
+              <i class="bi bi-cart3 me-1"></i>
+              <span data-i18n="nav.cart">Savatcha</span>
+              <span class="badge rounded-pill text-bg-dark ms-1" id="navCartCount">0</span>
+            </button>
+
+            <!-- Tizimga kirilmagan holatda -->
+            <div id="guestAuthButtons" class="d-flex flex-wrap align-items-center gap-2">
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-usel"
+                data-bs-toggle="modal"
+                data-bs-target="#loginModal"
+                data-i18n="nav.login"
+              >
+                Kirish
+              </button>
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-usel"
+                data-bs-toggle="modal"
+                data-bs-target="#registerModal"
+                data-i18n="nav.register"
+              >
+                Ro‘yxatdan o‘tish
+              </button>
+            </div>
+
+            <!-- Tizimga kirilgan holatda (Profil tugmasi + Chiqish) -->
+            <div id="loggedInAuthButtons" class="d-none align-items-center gap-2">
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-usel"
+                data-bs-toggle="modal"
+                data-bs-target="#profileModal"
+              >
+                <i class="bi bi-person-circle me-1"></i>
+                <span id="navProfileName" data-i18n="nav.profile">Profil</span>
+              </button>
+              <button
+                type="button"
+                id="logoutBtn"
+                class="btn btn-sm btn-outline-usel"
+                data-i18n="nav.logout"
+              >
+                Chiqish
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- BOSH SAHIFA / HERO BANNER -->
+    <section id="home" class="hero-section position-relative overflow-hidden">
+      <div class="container py-5">
+        <div class="row align-items-center g-5 py-lg-3">
+          <div class="col-lg-6">
+            <div class="hero-tag d-inline-flex align-items-center gap-2 mb-3">
+              <i class="bi bi-stars"></i>
+              <span data-i18n="hero.badge">USEL • Onlayn savdo platformasi</span>
+            </div>
+
+            <h1 class="hero-title mb-4" data-i18n="hero.title">
+              USEL — xarid qilishning yangi usuli!
+            </h1>
+
+            <p class="hero-subtitle mb-4" data-i18n="hero.subtitle">
+              Sevimli mahsulotlaringizni bir joyda toping. Sifatli mahsulotlar va qulay xarid tajribasi sizni kutmoqda.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 mb-5">
+              <a href="#products" class="btn btn-primary-usel btn-lg px-4" data-i18n="hero.btnStart">
+                Xaridni boshlash
+              </a>
+              <a href="#discounts" class="btn btn-outline-usel btn-lg px-4" data-i18n="hero.btnDiscounts">
+                Chegirmalarni ko‘rish
+              </a>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-4">
+                <div class="hero-metric-card">
+                  <div class="hero-metric-num" id="heroTotalProductsCount">84</div>
+                  <div class="hero-metric-label" data-i18n="hero.metricProducts">Mahsulotlar</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="hero-metric-card">
+                  <div class="hero-metric-num">20</div>
+                  <div class="hero-metric-label" data-i18n="hero.metricCategories">Kategoriyalar</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="hero-metric-card">
+                  <div class="hero-metric-num" id="heroCartTotalUsd">$0</div>
+                  <div class="hero-metric-label" data-i18n="hero.metricCart">Savatcha</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="hero-banner-frame">
+              <img
+                src="images/hero-usel-banner.jpg"
+                alt="USEL zamonaviy elektronika va kundalik mahsulotlar banneri"
+                class="img-fluid w-100 h-100 object-fit-cover"
+                data-fallback="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1400&q=85"
+              />
+              <div class="hero-banner-caption d-flex align-items-center justify-content-between gap-3">
+                <div>
+                  <div class="small text-uppercase fw-bold text-primary" data-i18n="hero.bannerKicker">Premium tanlov</div>
+                  <div class="fw-semibold" data-i18n="hero.bannerTitle">Tezkor filtr, chegirmalar va 1 bosishda savatcha</div>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-primary-usel"
+                  data-bs-toggle="modal"
+                  data-bs-target="#cartModal"
+                  data-i18n="nav.cart"
+                >
+                  Savatcha
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 20 TA MAHSULOT KATEGORIYASI -->
+    <section id="categories" class="section-block section-alt">
+      <div class="container">
+        <div class="section-head text-center mx-auto mb-5">
+          <span class="section-kicker" data-i18n="categories.kicker">KATALOG YO‘NALISHLARI</span>
+          <h2 class="section-title" data-i18n="categories.title">Mahsulot kategoriyalari</h2>
+          <p class="section-desc" data-i18n="categories.desc">
+            Kerakli kategoriyani tanlang — shu yo‘nalishdagi barcha mahsulotlar darhol ko‘rsatiladi.
+          </p>
+        </div>
+
+        <div id="categoriesGrid" class="row g-3"></div>
+      </div>
+    </section>
+
+    <!-- QIDIRUV, FILTRLASH VA BARCHA MAHSULOTLAR (KAMIDA 80 TA) -->
+    <section id="products" class="section-block">
+      <div class="container">
+        <div class="section-head text-center mx-auto mb-5">
+          <span class="section-kicker" data-i18n="products.kicker">ONLINE KATALOG</span>
+          <h2 class="section-title" data-i18n="products.title">Barcha mahsulotlar</h2>
+          <p class="section-desc" data-i18n="products.desc">
+            Nomi, kategoriyasi, narxi, reytingi, yangiligi yoki chegirmasi bo‘yicha qidiring va saralang.
+          </p>
+        </div>
+
+        <!-- QIDIRUV VA FILTR PANELI -->
+        <div class="filter-panel p-4 rounded-4 mb-4">
+          <div class="row g-3">
+            <div class="col-md-6 col-lg-4">
+              <label for="searchInput" class="form-label small fw-semibold" data-i18n="filter.search">Nomi bo‘yicha qidiruv</label>
+              <div class="input-group">
+                <span class="input-group-text usel-input-addon"><i class="bi bi-search"></i></span>
+                <input
+                  type="text"
+                  id="searchInput"
+                  class="form-control usel-input"
+                  placeholder="Masalan: iPhone 17, MacBook, Nike..."
+                  data-i18n-placeholder="filter.searchPlaceholder"
+                />
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <label for="filterCategory" class="form-label small fw-semibold" data-i18n="filter.category">Kategoriya</label>
+              <select id="filterCategory" class="form-select usel-input"></select>
+            </div>
+
+            <div class="col-6 col-lg-2">
+              <label for="filterMinPrice" class="form-label small fw-semibold" data-i18n="filter.minPrice">Min narx ($)</label>
+              <input type="number" id="filterMinPrice" class="form-control usel-input" min="0" placeholder="0" />
+            </div>
+
+            <div class="col-6 col-lg-3">
+              <label for="filterMaxPrice" class="form-label small fw-semibold" data-i18n="filter.maxPrice">Max narx ($)</label>
+              <input type="number" id="filterMaxPrice" class="form-control usel-input" min="0" placeholder="5000" />
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+              <label for="sortProductsSelect" class="form-label small fw-semibold" data-i18n="filter.sort">Saralash</label>
+              <select id="sortProductsSelect" class="form-select usel-input">
+                <option value="default" data-i18n="sort.default">Standart</option>
+                <option value="price-asc" data-i18n="sort.cheapest">Eng arzon</option>
+                <option value="price-desc" data-i18n="sort.priciest">Eng qimmat</option>
+                <option value="rating-desc" data-i18n="sort.popular">Eng mashhur (Reyting)</option>
+                <option value="newest" data-i18n="sort.newest">Eng yangi</option>
+              </select>
+            </div>
+
+            <div class="col-6 col-lg-3 d-flex align-items-end">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="filterOnlyNew" />
+                <label class="form-check-label small fw-semibold" for="filterOnlyNew" data-i18n="filter.onlyNew">
+                  Yangi mahsulotlar
+                </label>
+              </div>
+            </div>
+
+            <div class="col-6 col-lg-3 d-flex align-items-end">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="filterOnlyDiscount" />
+                <label class="form-check-label small fw-semibold" for="filterOnlyDiscount" data-i18n="filter.onlyDiscount">
+                  Chegirmadagi mahsulotlar
+                </label>
+              </div>
+            </div>
+
+            <div class="col-md-12 col-lg-2 d-flex align-items-end">
+              <button type="button" id="resetFiltersBtn" class="btn btn-outline-usel w-100" data-i18n="filter.clear">
+                Tozalash
+              </button>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3 pt-3 border-top border-secondary-subtle small">
+            <span id="productsCountLabel" class="fw-semibold">84 ta mahsulot</span>
+            <span class="opacity-75" data-i18n="filter.demoNote">
+              Demo katalog: mahsulotlar, savatcha va buyurtmalar brauzer localStorage’ida ishlaydi.
+            </span>
+          </div>
+        </div>
+
+        <!-- MAHSULOTLAR GRID -->
+        <div id="productsGrid" class="row g-4"></div>
+
+        <!-- TOPILMAGANDA -->
+        <div id="noProductsFound" class="empty-state-box text-center p-5 rounded-4 mt-4 d-none">
+          <i class="bi bi-search fs-1 d-block mb-2"></i>
+          <h3 class="h5 fw-bold" data-i18n="filter.noMatchTitle">Filtr bo‘yicha mahsulot topilmadi</h3>
+          <p class="mb-3" data-i18n="filter.noMatchDesc">Qidiruv so‘zini o‘zgartiring yoki filtrlarni tozalang.</p>
+          <button type="button" id="emptyResetFiltersBtn" class="btn btn-primary-usel" data-i18n="filter.clear">
+            Tozalash
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHEGIRMALAR VA AKSIYALAR BO'LIMI -->
+    <section id="discounts" class="section-block section-alt">
+      <div class="container">
+        <div class="section-head text-center mx-auto mb-5">
+          <span class="section-kicker" data-i18n="discounts.kicker">MAXSUS TAKLIFLAR</span>
+          <h2 class="section-title" data-i18n="discounts.title">Chegirmalar va aksiyalar</h2>
+          <p class="section-desc" data-i18n="discounts.desc">
+            Eski narxi, yangi narxi va chegirma foizi aniq ko‘rsatilgan foydali mahsulotlar.
+          </p>
+        </div>
+
+        <div id="discountsGrid" class="row g-4"></div>
+      </div>
+    </section>
+
+    <!-- YANGI MAHSULOTLAR BO'LIMI -->
+    <section id="newArrivals" class="section-block">
+      <div class="container">
+        <div class="section-head text-center mx-auto mb-5">
+          <span class="section-kicker" data-i18n="newArrivals.kicker">SO‘NGGI KELGANLAR</span>
+          <h2 class="section-title" data-i18n="newArrivals.title">Yangi mahsulotlar</h2>
+          <p class="section-desc" data-i18n="newArrivals.desc">
+            Katalogimizga yaqinda qo‘shilgan eng dolzarb smartfon, noutbuk, gadjet va boshqa mahsulotlar.
+          </p>
+        </div>
+
+        <div id="newArrivalsGrid" class="row g-4"></div>
+      </div>
+    </section>
+
+    <!-- SEVIMLILAR BO'LIMI -->
+    <section id="favoritesSection" class="section-block section-alt">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+          <div>
+            <span class="section-kicker" data-i18n="favorites.kicker">SAQLANGAN TANLOV</span>
+            <h2 class="section-title mb-1" data-i18n="favorites.title">Sevimlilar</h2>
+            <p class="section-desc" data-i18n="favorites.desc">
+              Yurakcha tugmasi orqali saqlangan mahsulotlar (localStorage’da saqlanadi).
+            </p>
+          </div>
+          <button type="button" id="clearFavoritesBtn" class="btn btn-sm btn-outline-usel" data-i18n="favorites.clearAll">
+            Sevimlilarni tozalash
+          </button>
+        </div>
+
+        <div id="favoritesGrid" class="row g-4"></div>
+        <div id="emptyFavoritesBox" class="empty-state-box text-center p-4 rounded-4">
+          <i class="bi bi-heart fs-3 d-block mb-2"></i>
+          <p class="mb-0" data-i18n="favorites.empty">Hozircha sevimli mahsulotlar qo‘shilmagan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIZ HAQIMIZDA -->
+    <section id="about" class="section-block">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <span class="section-kicker" data-i18n="about.kicker">BIZ HAQIMIZDA</span>
+            <h2 class="section-title mb-3" data-i18n="about.title">USEL — zamonaviy va qulay onlayn do‘kon</h2>
+            <p class="section-desc mb-4" data-i18n="about.desc">
+              Biz foydalanuvchilarga turli kategoriyalardagi mahsulotlarni qulay qidirish, batafsil ko‘rish, savatchaga qo‘shish va tezkor buyurtma rasmiylashtirish imkonini yaratamiz.
+            </p>
+
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="feature-box p-3 rounded-3 h-100">
+                  <i class="bi bi-lightning-charge-fill text-primary fs-4 mb-2 d-block"></i>
+                  <h3 class="h6 fw-bold" data-i18n="about.f1Title">Tezkor qidiruv</h3>
+                  <p class="small opacity-75 mb-0" data-i18n="about.f1Desc">20 ta kategoriya, narx oralig‘i va reyting bo‘yicha qulay filtrlash.</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="feature-box p-3 rounded-3 h-100">
+                  <i class="bi bi-cart-check-fill text-primary fs-4 mb-2 d-block"></i>
+                  <h3 class="h6 fw-bold" data-i18n="about.f2Title">Qulay savatcha</h3>
+                  <p class="small opacity-75 mb-0" data-i18n="about.f2Desc">Mahsulot sonini o‘zgartirish, umumiy summani hisoblash va buyurtma berish.</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="feature-box p-3 rounded-3 h-100">
+                  <i class="bi bi-translate text-primary fs-4 mb-2 d-block"></i>
+                  <h3 class="h6 fw-bold" data-i18n="about.f3Title">3 ta til</h3>
+                  <p class="small opacity-75 mb-0" data-i18n="about.f3Desc">O‘zbek, English va Русский tillarida to‘liq interfeys va tarjimalar.</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="feature-box p-3 rounded-3 h-100">
+                  <i class="bi bi-phone-flip text-primary fs-4 mb-2 d-block"></i>
+                  <h3 class="h6 fw-bold" data-i18n="about.f4Title">Barcha qurilmalarda</h3>
+                  <p class="small opacity-75 mb-0" data-i18n="about.f4Desc">Telefon, planshet, noutbuk va kompyuter ekranlariga mos dizayn.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="about-banner-card p-3 rounded-4">
+              <img
+                src="images/about-usel.jpg"
+                alt="USEL onlayn savdo va xarid muhiti"
+                class="img-fluid w-100 rounded-3 object-fit-cover"
+                style="max-height: 430px;"
+                data-fallback="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MIJOZLAR FIKRI (KAMIDA 6 TA) -->
+    <section id="testimonials" class="section-block section-alt">
+      <div class="container">
+        <div class="section-head text-center mx-auto mb-5">
+          <span class="section-kicker" data-i18n="testimonials.kicker">SHARHLAR</span>
+          <h2 class="section-title" data-i18n="testimonials.title">Mijozlar fikri</h2>
+          <p class="section-desc" data-i18n="testimonials.desc">
+            USEL xizmatlari va mahsulot tanlash qulayligi haqida xaridorlar fikrlari.
+          </p>
+        </div>
+
+        <div id="testimonialsGrid" class="row g-4"></div>
+      </div>
+    </section>
+
+    <!-- BLOG VA YANGILIKLAR (KAMIDA 6 TA) -->
+    <section id="blog" class="section-block">
+      <div class="container">
+        <div class="section-head text-center mx-auto mb-5">
+          <span class="section-kicker" data-i18n="blog.kicker">MAQOLALAR</span>
+          <h2 class="section-title" data-i18n="blog.title">Blog va yangiliklar</h2>
+          <p class="section-desc" data-i18n="blog.desc">
+            Smartfonlar, noutbuklar, elektronika va onlayn xarid bo‘yicha foydali maqolalar.
+          </p>
+        </div>
+
+        <div id="blogGrid" class="row g-4"></div>
+      </div>
+    </section>
+
+    <!-- ALOQA BO'LIMI -->
+    <section id="contact" class="section-block section-alt">
+      <div class="container">
+        <div class="section-head text-center mx-auto mb-5">
+          <span class="section-kicker" data-i18n="contact.kicker">ALOQA MARKAZI</span>
+          <h2 class="section-title" data-i18n="contact.title">Biz bilan bog‘laning</h2>
+          <p class="section-desc" data-i18n="contact.desc">
+            Savol yoki takliflaringiz bo‘lsa, aloqa ma’lumotlari yoki xabar yuborish formasi orqali bog‘laning.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="contact-panel p-4 rounded-4 h-100">
+              <h3 class="h5 fw-bold mb-4" data-i18n="contact.infoTitle">Aloqa ma’lumotlari</h3>
+
+              <div class="d-flex align-items-start gap-3 mb-3">
+                <div class="contact-icon-box"><i class="bi bi-telephone-fill"></i></div>
+                <div>
+                  <div class="small opacity-75" data-i18n="contact.phoneLabel">Telefon</div>
+                  <a href="tel:+998712000000" class="fw-semibold text-decoration-none">+998 (71) 200-00-00</a>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-start gap-3 mb-3">
+                <div class="contact-icon-box"><i class="bi bi-envelope-fill"></i></div>
+                <div>
+                  <div class="small opacity-75" data-i18n="contact.emailLabel">Email</div>
+                  <a href="mailto:hello@usel.uz" class="fw-semibold text-decoration-none">hello@usel.uz</a>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-start gap-3 mb-4">
+                <div class="contact-icon-box"><i class="bi bi-geo-alt-fill"></i></div>
+                <div>
+                  <div class="small opacity-75" data-i18n="contact.addressLabel">Manzil</div>
+                  <div class="fw-semibold" data-i18n="contact.addressDemo">Toshkent sh., Demo savdo markazi</div>
+                </div>
+              </div>
+
+              <div class="small fw-semibold mb-2" data-i18n="contact.socialTitle">Ijtimoiy tarmoqlar</div>
+              <div class="d-flex gap-2">
+                <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="social-circle-btn" aria-label="Telegram">
+                  <i class="bi bi-telegram"></i>
+                </a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-circle-btn" aria-label="Instagram">
+                  <i class="bi bi-instagram"></i>
+                </a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-circle-btn" aria-label="YouTube">
+                  <i class="bi bi-youtube"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="contact-panel p-4 p-md-5 rounded-4 h-100">
+              <h3 class="h5 fw-bold mb-4" data-i18n="contact.formTitle">Xabar yuborish</h3>
+              <form id="contactForm" novalidate>
+                <div class="mb-3">
+                  <label for="contactName" class="form-label fw-medium" data-i18n="contact.name">Ism</label>
+                  <input type="text" id="contactName" class="form-control usel-input" required />
+                  <div class="invalid-feedback" data-i18n="val.nameRequired">Ismni kiriting.</div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="contactEmail" class="form-label fw-medium" data-i18n="contact.email">Email</label>
+                  <input type="email" id="contactEmail" class="form-control usel-input" required />
+                  <div class="invalid-feedback" data-i18n="val.emailInvalid">To‘g‘ri email kiriting.</div>
+                </div>
+
+                <div class="mb-4">
+                  <label for="contactMessage" class="form-label fw-medium" data-i18n="contact.message">Xabar</label>
+                  <textarea id="contactMessage" rows="4" class="form-control usel-input" required></textarea>
+                  <div class="invalid-feedback" data-i18n="val.messageRequired">Xabar matnini kiriting.</div>
+                </div>
+
+                <button type="submit" class="btn btn-primary-usel px-4" data-i18n="contact.sendBtn">Yuborish</button>
+                <div id="contactFormAlert" class="alert mt-3 d-none" role="alert"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-secondary-subtle">
+        <div class="col-lg-3">
+          <a class="navbar-brand usel-brand d-inline-flex align-items-center gap-2 mb-3" href="#home">
+            <span class="brand-logo-box"><i class="bi bi-bag-check-fill"></i></span>
+            <span class="brand-wordmark">USEL</span>
+          </a>
+          <p class="footer-muted small mb-3" data-i18n="footer.desc">
+            USEL — zamonaviy onlayn do‘kon: qulay qidiruv, filtrlar, savatcha va tezkor buyurtma.
+          </p>
+          <div class="d-flex gap-2">
+            <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="social-circle-btn" aria-label="Telegram">
+              <i class="bi bi-telegram"></i>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-circle-btn" aria-label="Instagram">
+              <i class="bi bi-instagram"></i>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-circle-btn" aria-label="YouTube">
+              <i class="bi bi-youtube"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h4 class="footer-heading mb-3" data-i18n="footer.sections">Sayt bo‘limlari</h4>
+          <ul class="list-unstyled footer-links">
+            <li><a href="#home" data-i18n="nav.home">Bosh sahifa</a></li>
+            <li><a href="#products" data-i18n="nav.products">Barcha mahsulotlar</a></li>
+            <li><a href="#categories" data-i18n="nav.categories">Kategoriyalar</a></li>
+            <li><a href="#discounts" data-i18n="nav.discounts">Chegirmalar</a></li>
+            <li><a href="#newArrivals" data-i18n="nav.newArrivals">Yangi mahsulotlar</a></li>
+            <li><a href="#about" data-i18n="nav.about">Biz haqimizda</a></li>
+            <li><a href="#contact" data-i18n="nav.contact">Aloqa</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h4 class="footer-heading mb-3" data-i18n="footer.categories">Mahsulot kategoriyalari</h4>
+          <ul class="list-unstyled footer-links" id="footerCategoryLinks"></ul>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h4 class="footer-heading mb-3" data-i18n="footer.support">Mijozlarga yordam</h4>
+          <ul class="list-unstyled footer-links">
+            <li><a href="#discounts" data-i18n="footer.helpDiscounts">Aksiya va chegirmalar</a></li>
+            <li><a href="#favoritesSection" data-i18n="nav.favorites">Sevimlilar</a></li>
+            <li><a href="#blog" data-i18n="nav.blog">Blog va yangiliklar</a></li>
+            <li><a href="#testimonials" data-i18n="nav.testimonials">Mijozlar fikri</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h4 class="footer-heading mb-3" data-i18n="footer.contacts">Aloqa ma’lumotlari</h4>
+          <ul class="list-unstyled footer-links">
+            <li><i class="bi bi-telephone me-2"></i>+998 (71) 200-00-00</li>
+            <li><i class="bi bi-envelope me-2"></i>hello@usel.uz</li>
+            <li><i class="bi bi-geo-alt me-2"></i><span data-i18n="contact.addressDemo">Toshkent sh., Demo savdo markazi</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-4 d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small footer-muted">
+        <div data-i18n="footer.copyright">© 2026 USEL. Barcha huquqlar himoyalangan.</div>
+        <div data-i18n="footer.demoNote">Demo rejim: savatcha, sevimlilar va buyurtmalar localStorage’da saqlanadi.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MAHSULOT BATAFSIL MODAL -->
+  <div class="modal fade" id="productDetailModal" tabindex="-1" aria-labelledby="productDetailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content usel-modal">
+        <div class="modal-header border-secondary-subtle">
+          <h5 class="modal-title fw-bold" id="productDetailModalLabel">Mahsulot tafsilotlari</h5>
+          <button type="button" class="btn-close usel-close-btn" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="productDetailModalBody"></div>
+        <div class="modal-footer border-secondary-subtle">
+          <button type="button" class="btn btn-outline-usel" data-bs-dismiss="modal" data-i18n="modal.close">Yopish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOG MAQOLA MODAL -->
+  <div class="modal fade" id="blogDetailModal" tabindex="-1" aria-labelledby="blogDetailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content usel-modal">
+        <div class="modal-header border-secondary-subtle">
+          <h5 class="modal-title fw-bold" id="blogDetailModalLabel">Maqola</h5>
+          <button type="button" class="btn-close usel-close-btn" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="blogDetailModalBody"></div>
+        <div class="modal-footer border-secondary-subtle">
+          <button type="button" class="btn btn-primary-usel" data-bs-dismiss="modal" data-i18n="modal.close">Yopish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAVATCHA MODAL -->
+  <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content usel-modal">
+        <div class="modal-header border-secondary-subtle">
+          <h5 class="modal-title fw-bold" id="cartModalLabel" data-i18n="cart.title">Savatcha</h5>
+          <button type="button" class="btn-close usel-close-btn" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="cartModalBody"></div>
+        <div class="modal-footer border-secondary-subtle justify-content-between">
+          <button type="button" id="clearCartBtn" class="btn btn-outline-usel" data-i18n="cart.clear">
+            Savatchani tozalash
+          </button>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-outline-usel" data-bs-dismiss="modal" data-i18n="modal.close">
+              Yopish
+            </button>
+            <button type="button" id="openCheckoutBtn" class="btn btn-primary-usel" data-i18n="cart.checkoutBtn">
+              Buyurtma berish
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUYURTMA BERISH MODAL -->
+  <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content usel-modal">
+        <div class="modal-header border-secondary-subtle">
+          <h5 class="modal-title fw-bold" id="checkoutModalLabel" data-i18n="checkout.title">Buyurtma berish</h5>
+          <button type="button" class="btn-close usel-close-btn" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="checkoutSummaryBox" class="p-3 rounded-3 border mb-4 small"></div>
+
+          <form id="checkoutForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="orderFirstName" class="form-label fw-medium" data-i18n="checkout.firstName">Ism</label>
+                <input type="text" id="orderFirstName" class="form-control usel-input" required />
+                <div class="invalid-feedback" data-i18n="val.firstNameRequired">Ismni kiriting.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="orderLastName" class="form-label fw-medium" data-i18n="checkout.lastName">Familiya</label>
+                <input type="text" id="orderLastName" class="form-control usel-input" required />
+                <div class="invalid-feedback" data-i18n="val.lastNameRequired">Familiyani kiriting.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="orderPhone" class="form-label fw-medium" data-i18n="checkout.phone">Telefon raqam</label>
+                <input type="tel" id="orderPhone" class="form-control usel-input" placeholder="+998 90 123 45 67" required />
+                <div class="invalid-feedback" data-i18n="val.phoneInvalid">Telefon raqamni kiriting.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="orderEmail" class="form-label fw-medium" data-i18n="checkout.email">Email</label>
+                <input type="email" id="orderEmail" class="form-control usel-input" placeholder="name@example.com" required />
+                <div class="invalid-feedback" data-i18n="val.emailInvalid">To‘g‘ri email kiriting.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="orderRegion" class="form-label fw-medium" data-i18n="checkout.region">Viloyat</label>
+                <input type="text" id="orderRegion" class="form-control usel-input" required />
+                <div class="invalid-feedback" data-i18n="val.regionRequired">Viloyatni kiriting.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="orderCity" class="form-label fw-medium" data-i18n="checkout.city">Shahar yoki tuman</label>
+                <input type="text" id="orderCity" class="form-control usel-input" required />
+                <div class="invalid-feedback" data-i18n="val.cityRequired">Shahar yoki tumanni kiriting.</div>
+              </div>
+
+              <div class="col-12">
+                <label for="orderAddress" class="form-label fw-medium" data-i18n="checkout.address">To‘liq manzil</label>
+                <input type="text" id="orderAddress" class="form-control usel-input" required />
+                <div class="invalid-feedback" data-i18n="val.addressRequired">To‘liq manzilni kiriting.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="orderDelivery" class="form-label fw-medium" data-i18n="checkout.delivery">Yetkazib berish usuli</label>
+                <select id="orderDelivery" class="form-select usel-input" required>
+                  <option value="Kuryer orqali" data-i18n="delivery.courier">Kuryer orqali</option>
+                  <option value="Pochta / Topshirish punkti" data-i18n="delivery.pickup">Topshirish punkti</option>
+                  <option value="Tezkor yetkazish" data-i18n="delivery.express">Tezkor yetkazish</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label for="orderPayment" class="form-label fw-medium" data-i18n="checkout.payment">To‘lov usuli</label>
+                <select id="orderPayment" class="form-select usel-input" required>
+                  <option value="Naqd pul" data-i18n="payment.cash">Naqd pul</option>
+                  <option value="Karta orqali" data-i18n="payment.card">Karta orqali</option>
+                  <option value="Yetkazib berishda to‘lash" data-i18n="payment.onDelivery">Yetkazib berishda to‘lash</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="checkoutAlert" class="alert mt-3 d-none" role="alert"></div>
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+              <button type="button" class="btn btn-outline-usel" data-bs-dismiss="modal" data-i18n="modal.close">Yopish</button>
+              <button type="submit" class="btn btn-primary-usel px-4" data-i18n="checkout.submitBtn">Buyurtmani tasdiqlash</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RO'YXATDAN O'TISH MODAL -->
+  <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content usel-modal">
+        <div class="modal-header border-secondary-subtle">
+          <h5 class="modal-title fw-bold" id="registerModalLabel" data-i18n="reg.title">Ro‘yxatdan o‘tish</h5>
+          <button type="button" class="btn-close usel-close-btn" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="registerForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="regFirstName" class="form-label fw-medium" data-i18n="reg.firstName">Ism</label>
+                <input type="text" id="regFirstName" class="form-control usel-input" required />
+                <div class="invalid-feedback" data-i18n="val.firstNameRequired">Ismni kiriting.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="regLastName" class="form-label fw-medium" data-i18n="reg.lastName">Familiya</label>
+                <input type="text" id="regLastName" class="form-control usel-input" required />
+                <div class="invalid-feedback" data-i18n="val.lastNameRequired">Familiyani kiriting.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="regPhone" class="form-label fw-medium" data-i18n="reg.phone">Telefon raqam</label>
+                <input type="tel" id="regPhone" class="form-control usel-input" placeholder="+998 90 123 45 67" required />
+                <div class="invalid-feedback" data-i18n="val.phoneInvalid">Telefon raqamni kiriting.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="regEmail" class="form-label fw-medium" data-i18n="reg.email">Email</label>
+                <input type="email" id="regEmail" class="form-control usel-input" placeholder="name@example.com" required />
+                <div class="invalid-feedback" data-i18n="val.emailInvalid">To‘g‘ri email kiriting.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="regPassword" class="form-label fw-medium" data-i18n="reg.password">Parol</label>
+                <input type="password" id="regPassword" class="form-control usel-input" minlength="6" required />
+                <div class="invalid-feedback" data-i18n="val.passwordMin">Parol kamida 6 belgidan iborat bo‘lsin.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="regPasswordConfirm" class="form-label fw-medium" data-i18n="reg.passwordConfirm">Parolni takrorlash</label>
+                <input type="password" id="regPasswordConfirm" class="form-control usel-input" minlength="6" required />
+                <div class="invalid-feedback" data-i18n="val.passwordMismatch">Parollar bir xil bo‘lishi kerak.</div>
+              </div>
+            </div>
+
+            <div id="registerAlert" class="alert mt-3 d-none" role="alert"></div>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-4">
+              <button type="button" id="switchToLoginBtn" class="btn btn-link p-0 text-decoration-none" data-i18n="reg.goLogin">
+                Akkauntingiz bormi? Kirish
+              </button>
+              <button type="submit" class="btn btn-primary-usel px-4" data-i18n="reg.submitBtn">Ro‘yxatdan o‘tish</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN / KIRISH MODAL -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content usel-modal">
+        <div class="modal-header border-secondary-subtle">
+          <h5 class="modal-title fw-bold" id="loginModalLabel" data-i18n="login.title">Kirish</h5>
+          <button type="button" class="btn-close usel-close-btn" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="loginForm" novalidate>
+            <div class="mb-3">
+              <label for="loginIdentifier" class="form-label fw-medium" data-i18n="login.identifier">Email yoki telefon</label>
+              <input type="text" id="loginIdentifier" class="form-control usel-input" required />
+              <div class="invalid-feedback" data-i18n="val.identifierRequired">Email yoki telefonni kiriting.</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="loginPassword" class="form-label fw-medium" data-i18n="login.password">Parol</label>
+              <div class="input-group">
+                <input type="password" id="loginPassword" class="form-control usel-input" required />
+                <button
+                  type="button"
+                  id="toggleLoginPasswordBtn"
+                  class="btn btn-outline-usel"
+                  title="Parolni ko‘rsatish / yashirish"
+                  aria-label="Toggle password visibility"
+                >
+                  <i class="bi bi-eye" id="toggleLoginPasswordIcon"></i>
+                </button>
+                <div class="invalid-feedback" data-i18n="val.passwordRequired">Parolni kiriting.</div>
+              </div>
+            </div>
+
+            <div id="loginAlert" class="alert mt-3 d-none" role="alert"></div>
+
+            <button type="submit" class="btn btn-primary-usel w-100 py-2 mt-2" data-i18n="login.submitBtn">Kirish</button>
+
+            <div class="text-center mt-3">
+              <button type="button" id="switchToRegisterBtn" class="btn btn-link text-decoration-none" data-i18n="login.goRegister">
+                Hisobingiz yo‘qmi? Ro‘yxatdan o‘tish
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOYDALANUVCHI PROFILI (SHAXSIY KABINET) MODAL -->
+  <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content usel-modal">
+        <div class="modal-header border-secondary-subtle">
+          <h5 class="modal-title fw-bold" id="profileModalLabel" data-i18n="profile.title">Shaxsiy kabinet</h5>
+          <button type="button" class="btn-close usel-close-btn" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="profileModalBody"></div>
+        <div class="modal-footer border-secondary-subtle justify-content-between">
+          <button type="button" id="modalLogoutBtn" class="btn btn-outline-usel" data-i18n="nav.logout">Chiqish</button>
+          <button type="button" class="btn btn-primary-usel" data-bs-dismiss="modal" data-i18n="modal.close">Yopish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery & Bootstrap 5 JS -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
